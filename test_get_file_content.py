@@ -1,0 +1,7 @@
+from functions.get_file_content import get_file_content
+
+
+def print_results(working_dir, file_path):
+  print(f"Results for {file_path}:\n{get_file_content(working_dir, file_path)}")
+
+print_results("calculator", "lorem.txt")
