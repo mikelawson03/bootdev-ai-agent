@@ -2,6 +2,7 @@ import os, argparse
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
+from prompts import system_prompt
 
 
 def main():
@@ -22,7 +23,10 @@ def main():
   client = genai.Client(api_key = api_key)
   response = client.models.generate_content(
     model = 'gemini-2.5-flash',
-    contents = messages
+    contents = messages,
+    config=types.GenerateContentConfig(
+      system_instruction=system_prompt,
+      temperature=0),
   )
   if response.usage_metadata == None:
     raise RuntimeError("failed API request")
