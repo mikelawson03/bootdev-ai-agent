@@ -14,10 +14,6 @@ def get_files_info(working_directory, directory="."):
     if not os.path.isdir(target_dir):
       return f'Error: "{directory}" is not a directory'
     
-    # if directory == ".":
-    #   dir_name = "'current'"
-    # else:
-    #   dir_name = directory
     file_info = ""
     for item in os.listdir(target_dir):
       size = os.path.getsize(os.path.normpath(os.path.join(target_dir, item)))

@@ -1,0 +1,23 @@
+def run_python_file(working_directory):
+  try:
+    working_dir_abs = os.path.abspath(working_directory)
+    target_dir = os.path.normpath(os.path.join(working_dir_abs, directory))
+    valid_target_dir = os.path.commonpath([working_dir_abs, target_dir]) == working_dir_abs
+    
+    ## Checks that target directory falls within working directory (whether or not it exists)
+    if not valid_target_dir:
+      return f'Error: Cannot execute "{directory}" as it is outside the permitted working directory'
+
+    ## Checks if target directory exists
+    if not os.path.isdir(target_dir):
+      return f'Error: "{directory}" is not a directory'
+    
+    file_info = ""
+    for item in os.listdir(target_dir):
+      size = os.path.getsize(os.path.normpath(os.path.join(target_dir, item)))
+      is_dir = os.path.isfile(os.path.normpath(os.path.join(target_dir, item)))
+      file_info += f"- {item}: file_size={size} is_dir={not is_dir}\n"
+    return file_info
+
+  except:
+    return f"Error: Something went wrong"
