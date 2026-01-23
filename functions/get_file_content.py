@@ -19,6 +19,7 @@ def get_file_content(working_directory, file_path):
             file_content = f.read(MAX_CHARS)
             if f.read(1):
                 file_content += f'[...File "{file_path}" truncated at {MAX_CHARS} characters]'
+            return file_content
 
     except:
         return f"Error: Something went wrong"
