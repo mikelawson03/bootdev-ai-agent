@@ -31,7 +31,7 @@ def main():
   messages = [types.Content(role="user", parts=[types.Part(text=args.user_prompt)])]
 
   # ai call and response
-  for _ in range(20):
+  for i in range(20):
     client = genai.Client(api_key = api_key)
     response = generate_content(client, messages)
     if response.candidates:
@@ -47,7 +47,6 @@ def main():
       for function_call in response.function_calls:
         ## Call Function
         function_call_result = call_function(function_call)
-        
 
         ## Handle function response error cases
         if function_call_result.parts == '':
@@ -62,6 +61,13 @@ def main():
         if args.verbose:
           print(f"-> {function_call_result.parts[0].function_response.response['result']}")
         messages.append(types.Content(role="user", parts=function_results))
+    else:
+      print(response.text)
+      break
+    if i == 20:
+      print(f"maximum number of iterations reached. exiting program")
+      exit(1)
+
   
 
 
