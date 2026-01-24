@@ -25,7 +25,7 @@ def get_files_info(working_directory, directory="."):
   except:
     return f"Error: Something went wrong"
 
-schema_get_files_info = types.Functiondeclaration(
+schema_get_files_info = types.FunctionDeclaration(
   name="get_files_info",
   description="Lists files in a specified directory relative to the working directory, providing file size and directory status",
   parameters=types.Schema(
